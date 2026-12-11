@@ -8,18 +8,18 @@
 <title>Launchpad AI</title>
 <meta name="description" content="Launchpad AI by HWL Systems: the Homework Launchpad's AI assistant for schoolwork, with a free daily allowance.">
 <link rel="icon" type="image/png" href="/favicon.png">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#5F6ECC">
 <script>
 try{ var m = document.cookie.match(/(?:^|; )hl_theme=(dark|light|system)/), t = m ? m[1] : JSON.parse(localStorage.getItem("hl.theme"));
      if(t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); }catch(e){}
 try{ if(localStorage.getItem("hl.ai.side") === "0") document.documentElement.classList.add("noside"); }catch(e){}
 </script>
 <style>
-:root{--bg:#f7f7fb;--card:#fff;--tool:#efeff7;--ink:#161a2c;--soft:#5d6582;--faint:#8b91ab;--rule:#e1e3ee;--on:#e5e6ff;--hover:#ebecf6;--me:#e9e9f7;
-  --a1:#4f46e5;--a2:#7c3aed;--ok:#15803d;--bad:#dc2626;--warn:#b45309;--codebg:#f1f1f8;
+:root{--bg:#FCFAF6;--card:#FDFCF9;--tool:#EDEFF9;--ink:#14182E;--soft:#4A5495;--faint:#B7A27F;--rule:#DCDFF3;--on:#ECEEF8;--hover:#EAECF7;--me:#E9EBF7;
+  --a1:#5F6ECC;--a2:#BE69B6;--ok:#24715A;--bad:#D4442E;--warn:#AA6E13;--codebg:#FAF6EF;
   --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1120;--card:#171a2d;--tool:#13162a;--ink:#e8eaf6;--soft:#a1a8c6;--faint:#737a99;--rule:#272b45;--on:#272b57;--hover:#1e2240;--me:#232748;--a1:#8b93fb;--a2:#a78bfa;--ok:#4ade80;--bad:#f87171;--warn:#fbbf24;--codebg:#11142a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1120;--card:#171a2d;--tool:#13162a;--ink:#e8eaf6;--soft:#a1a8c6;--faint:#737a99;--rule:#272b45;--on:#272b57;--hover:#1e2240;--me:#232748;--a1:#8b93fb;--a2:#a78bfa;--ok:#4ade80;--bad:#f87171;--warn:#fbbf24;--codebg:#11142a;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1121;--card:#15182F;--tool:#12152B;--ink:#E7E9F7;--soft:#989FCF;--faint:#9F8D6D;--rule:#22274A;--on:#262C58;--hover:#1C2142;--me:#20264B;--a1:#A1AAE5;--a2:#A0A9E5;--ok:#5ECAAA;--bad:#EA8E7F;--warn:#E9A136;--codebg:#11142A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1121;--card:#15182F;--tool:#12152B;--ink:#E7E9F7;--soft:#989FCF;--faint:#9F8D6D;--rule:#22274A;--on:#262C58;--hover:#1C2142;--me:#20264B;--a1:#A1AAE5;--a2:#A0A9E5;--ok:#5ECAAA;--bad:#EA8E7F;--warn:#E9A136;--codebg:#11142A;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 var(--font);display:flex;overflow:hidden}
@@ -29,7 +29,7 @@ a{color:var(--a1)}
 [hidden]{display:none!important}
 .ib{border:0;background:transparent;border-radius:9px;padding:6px 8px;color:var(--soft);line-height:1;display:inline-flex;align-items:center;gap:6px;font-size:.86rem;text-decoration:none}
 .ib:hover{background:var(--hover);color:var(--ink)}
-.mark{width:28px;height:28px;flex:none;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;font-size:.95rem}
+.mark{width:28px;height:28px;flex:none;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--a1),var(--a2));color:#FDFCF9;font-size:.95rem}
 
 /* ---------- sidebar ---------- */
 .side{width:272px;flex:none;background:var(--tool);border-right:1px solid var(--rule);display:flex;flex-direction:column;min-height:0;transition:margin .2s}
@@ -48,7 +48,7 @@ html.noside .side{margin-left:-272px}
 .th:hover{background:var(--hover)}
 .th .ib{visibility:hidden;padding:4px 6px}
 .th:hover .ib,.th[aria-current="true"] .ib{visibility:visible}
-.th .ib[data-armed]{visibility:visible;background:var(--bad);color:#fff}
+.th .ib[data-armed]{visibility:visible;background:var(--bad);color:#FDFCF9}
 .th input{flex:1;min-width:0;margin:3px 4px;padding:4px 6px;font:inherit;font-size:.9rem;border:1px solid var(--a1);border-radius:7px;background:var(--card);color:var(--ink)}
 .sfoot{border-top:1px solid var(--rule);padding:8px 8px 10px;display:flex;flex-direction:column;gap:2px}
 .sfoot .ib{justify-content:flex-start;padding:8px 10px;font-size:.88rem;color:var(--ink)}
@@ -160,7 +160,7 @@ button.chip{cursor:pointer}
 .actcard .ap{margin:8px 0 0;font-size:.82rem;color:var(--ink-soft,inherit);max-height:7.5em;overflow:hidden;white-space:pre-wrap;border-left:3px solid var(--rule);padding-left:9px}
 .actcard .ab{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
 .actcard button,.actcard a.btn{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;font-size:.86rem;cursor:pointer;text-decoration:none}
-.actcard .go{background:var(--a1);color:#fff}
+.actcard .go{background:var(--a1);color:#FDFCF9}
 .actcard .go:disabled{opacity:.6;cursor:default}
 .actcard a.btn{background:var(--on);color:var(--a1)}
 .actcard .am{font-size:.8rem;color:var(--faint)}
@@ -171,7 +171,7 @@ button.chip{cursor:pointer}
 .csw b{display:block;font-size:.88rem}
 .csw small{display:block;color:var(--faint);font-size:.76rem;line-height:1.3}
 .csw input{appearance:none;width:36px;height:20px;border-radius:999px;background:var(--rule);position:relative;cursor:pointer;transition:background .15s;margin:0}
-.csw input::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.csw input::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#FDFCF9;transition:transform .15s}
 .csw input:checked{background:var(--a1)}
 .csw input:checked::after{transform:translateX(16px)}
 .csw input:disabled{opacity:.5}
@@ -229,7 +229,7 @@ button.chip{cursor:pointer}
 .panel header{display:flex;align-items:center;gap:6px;padding:10px 10px 10px 16px;border-bottom:1px solid var(--rule)}
 .panel header b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--mono);font-size:.88rem}
 .pv{flex:1;overflow:auto;min-height:0}
-.pv iframe{border:0;width:100%;height:100%;background:#fff}
+.pv iframe{border:0;width:100%;height:100%;background:#FDFCF9}
 .pv pre{margin:0;padding:14px 16px;font:13px/1.55 var(--mono);white-space:pre;tab-size:2}
 .pv .body{padding:18px 26px}
 .pv img{max-width:100%;display:block;margin:20px auto}
@@ -272,22 +272,23 @@ html.nb:not(#nbai) body::before{display:none!important}
 html.nb:not(#nbai) .top{background:transparent!important;color:var(--ink)!important;box-shadow:none!important}
 html.nb:not(#nbai) .side{background:var(--nb-card)!important;border-right:2px solid color-mix(in srgb,var(--nb-margin) 55%,transparent)!important}
 </style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap"><link rel="stylesheet" href="https://chausima.com/type.css?v=1"><script src="https://chausima.com/skicons.js?v=1" defer></script>
 </head>
 <body>
 <aside class="side" id="side" aria-label="Your chats">
-  <div class="shead"><span class="mark" aria-hidden="true">✦</span><b>Launchpad AI</b><button class="ib" id="sideClose" type="button" aria-label="Hide chats" title="Hide chats">⟨</button></div>
-  <button type="button" class="newb" id="newBtn" title="New chat (Ctrl+Shift+O)">＋ New chat<kbd>Ctrl ⇧ O</kbd></button>
+  <div class="shead"><span class="mark" aria-hidden="true"><svg class="ico-i" viewBox="0 0 24 24" width="1.15em" height="1.15em" style="vertical-align:-.18em;flex:none" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg></span><b>Launchpad AI</b><button class="ib" id="sideClose" type="button" aria-label="Hide chats" title="Hide chats">⟨</button></div>
+  <button type="button" class="newb" id="newBtn" title="New chat (Ctrl+Shift+O)">＋ New chat<kbd>Ctrl <svg class="ico-i" viewBox="0 0 24 24" width="1.15em" height="1.15em" style="vertical-align:-.18em;flex:none" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg> O</kbd></button>
   <input class="find" id="find" type="search" placeholder="Search chats" aria-label="Search chats">
   <nav class="threads" id="threads"></nav>
   <div class="sfoot">
-    <button class="ib" id="memBtn" type="button">🧠 Memory <span id="memState" style="color:var(--faint)"></span></button>
-    <a class="ib" href="https://civilinitiatives.org/">🏠 Back to the Launchpad</a>
+    <button class="ib" id="memBtn" type="button"><svg class="ico-i" viewBox="0 0 24 24" width="1.15em" height="1.15em" style="vertical-align:-.18em;flex:none" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17.5h6M10 20.5h4M12 3.5a6 6 0 0 0-3.5 10.9c.5.4.5 1 .5 1.6V17h6v-1c0-.6 0-1.2.5-1.6A6 6 0 0 0 12 3.5z"/></svg> Memory <span id="memState" style="color:var(--faint)"></span></button>
+    <a class="ib" href="https://civilinitiatives.org/"><svg class="ico-i" viewBox="0 0 24 24" width="1.15em" height="1.15em" style="vertical-align:-.18em;flex:none" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5M6 9.5v10h12v-10M10 19.5v-5h4v5"/></svg> Back to the Launchpad</a>
     <small id="sideFoot">Only you can see your chats.</small>
   </div>
 </aside>
 <section class="main empty" id="main" aria-label="Chat">
   <header class="top">
-    <button class="ib" id="sideOpen" type="button" aria-label="Show chats" title="Show chats">☰</button>
+    <button class="ib" id="sideOpen" type="button" aria-label="Show chats" title="Show chats"><svg class="ico-i" viewBox="0 0 24 24" width="1.15em" height="1.15em" style="vertical-align:-.18em;flex:none" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15M4.5 12h15M4.5 17h15"/></svg></button>
     <button class="title" id="title" type="button" title="Rename this chat" hidden></button>
     <span class="sp"></span>
     <button type="button" class="quota" id="quota" hidden aria-haspopup="dialog" aria-expanded="false" aria-controls="usage" title="Usage"><span class="ring" aria-hidden="true"></span><span id="quotaText"></span></button>
@@ -300,9 +301,9 @@ html.nb:not(#nbai) .side{background:var(--nb-card)!important;border-right:2px so
       <div class="chips" id="att" hidden></div>
       <textarea id="text" rows="1" maxlength="4000" placeholder="How can I help you today? Type @ to ask a particular AI" aria-label="Your message"></textarea>
       <div class="crow">
-        <button type="button" class="mbtn" id="attBtn" aria-label="Attach files" title="Attach text or code files">📎</button>
+        <button type="button" class="mbtn" id="attBtn" aria-label="Attach files" title="Attach text or code files"><svg class="ico-i" viewBox="0 0 24 24" width="1.15em" height="1.15em" style="vertical-align:-.18em;flex:none" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12l6-6a3 3 0 0 1 4 4l-8 8a5 5 0 0 1-7-7l7-7"/></svg></button>
         <input type="file" id="fileIn" multiple hidden accept="image/*,.pptx,.docx,.xlsx,.pdf,text/*,.txt,.md,.csv,.json,.html,.css,.js,.ts,.py,.java,.c,.cpp,.cs,.go,.rs,.rb,.php,.lua,.swift,.kt,.sql,.xml,.svg,.yaml,.yml,.toml,.ini,.log,.sh,.tex,.srt,.vtt,.gd">
-        <button type="button" class="mbtn conn" id="connBtn" aria-haspopup="true" aria-expanded="false" aria-controls="connMenu" title="Connectors">🔌<span class="connon" hidden>🔎</span></button>
+        <button type="button" class="mbtn conn" id="connBtn" aria-haspopup="true" aria-expanded="false" aria-controls="connMenu" title="Connectors"><svg class="ico-i" viewBox="0 0 24 24" width="1.15em" height="1.15em" style="vertical-align:-.18em;flex:none" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3.5v4M15 3.5v4M6.5 7.5h11V11a5.5 5.5 0 0 1-11 0zM12 16.5v4"/></svg><span class="connon" hidden><svg class="ico-i" viewBox="0 0 24 24" width="1.15em" height="1.15em" style="vertical-align:-.18em;flex:none" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span></button>
         <button type="button" class="mbtn" id="modelBtn" aria-haspopup="menu" aria-expanded="false"></button>
         <span class="sp"></span>
         <button type="submit" class="send" id="sendBtn" aria-label="Send" disabled>↑</button>
@@ -314,18 +315,18 @@ html.nb:not(#nbai) .side{background:var(--nb-card)!important;border-right:2px so
         <p class="cfine" id="connFine"></p>
       </div>
     </form>
-    <p class="fine">🔒 Don't share personal information. The Launchpad takes out what it can spot first, and some free AIs may learn from what you type. AI can make mistakes, so check anything important.</p>
+    <p class="fine"><svg class="ico-i" viewBox="0 0 24 24" width="1.15em" height="1.15em" style="vertical-align:-.18em;flex:none" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7"/></svg> Don't share personal information. The Launchpad takes out what it can spot first, and some free AIs may learn from what you type. AI can make mistakes, so check anything important.</p>
   </div>
 </section>
 <aside class="panel" id="panel" hidden aria-label="File preview">
   <header><b id="pvName"></b>
     <span class="seg" id="pvSeg"><button type="button" data-v="view" aria-pressed="true">Preview</button><button type="button" data-v="code" aria-pressed="false">Code</button></span>
     <button class="ib" id="pvCopy" type="button">Copy</button><button class="ib" id="pvDown" type="button">Download</button>
-    <button class="ib" id="pvClose" type="button" aria-label="Close preview">✕</button></header>
+    <button class="ib" id="pvClose" type="button" aria-label="Close preview"><svg class="ico-i" viewBox="0 0 24 24" width="1.15em" height="1.15em" style="vertical-align:-.18em;flex:none" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
   <div class="pv" id="pv"></div>
 </aside>
 <dialog id="memDlg"><div class="dlg">
-  <h2>🧠 Memory</h2>
+  <h2><svg class="ico-i" viewBox="0 0 24 24" width="1.15em" height="1.15em" style="vertical-align:-.18em;flex:none" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17.5h6M10 20.5h4M12 3.5a6 6 0 0 0-3.5 10.9c.5.4.5 1 .5 1.6V17h6v-1c0-.6 0-1.2.5-1.6A6 6 0 0 0 12 3.5z"/></svg> Memory</h2>
   <p>When memory is on, Launchpad AI keeps a few short notes from your chats, like the subjects you're revising or what you like building, so it can help you better next time. It never keeps personal details. You can delete any note.</p>
   <label class="switch"><span>Remember things between chats</span><input type="checkbox" id="memOn"></label>
   <ul class="facts" id="facts"></ul>

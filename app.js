@@ -216,7 +216,7 @@
   function bodyFor(a) {
     var id = function () { return Math.random().toString(36).slice(2, 10); }, now = new Date().toISOString();
     if (a.tool === "make_document") return { html: plainMd(a.text) };
-    if (a.tool === "make_notes") return { sections: [{ id: id(), name: "Notes", color: "#7c3aed", pages: [{ id: id(), title: a.page_title || a.title || "Notes", html: plainMd(a.text), ink: [], created: now, updated: now }] }], look: { pc: "", rl: "" } };
+    if (a.tool === "make_notes") return { sections: [{ id: id(), name: "Notes", color: "#BE69B6", pages: [{ id: id(), title: a.page_title || a.title || "Notes", html: plainMd(a.text), ink: [], created: now, updated: now }] }], look: { pc: "", rl: "" } };
     if (a.tool === "make_slides") {
       var box = function (x, y, w, h, size, role, html, extra) { var e = { id: id(), type: "text", x: x, y: y, w: w, h: h, size: size, role: role, html: html, align: "left" }; for (var k in extra || {}) e[k] = extra[k]; return e; };
       var slides = [{ id: id(), layout: "title", trans: "fade", notes: "", els: [box(80, 160, 800, 120, 58, "title", esc(a.title || "My presentation"), { align: "center" }), box(120, 295, 720, 70, 26, "body", "", { align: "center", ph: "Click to add a subtitle" })] }];
