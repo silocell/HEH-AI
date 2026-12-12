@@ -1,0 +1,41 @@
+/* Launchpad AI, plain and professional (12 Dec 2026): the same look as the new Launchpad home.
+:root{--bar:var(--bg)}
+   Neutral greys instead of lavender, a white top bar with a hairline instead of the dark navy one, a flat logo tile
+   instead of the purple gradient, plain outlined suggestions, normal corners. Loaded after the page's own styles. */
+:root{--bg:#FFFFFF;--card:#FFFFFF;--tool:#F7F7F8;--ink:#111113;--soft:#5E5E66;--faint:#8E8E93;--rule:#E5E5EA;--on:#ECECEF;--hover:#F0F0F3;--me:#F3F3F5;
+  --a1:#3554D1;--a2:#3554D1;--codebg:#F5F5F7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E0E10;--card:#151518;--tool:#121214;--ink:#F2F2F4;--soft:#A1A1A6;--faint:#7C7C82;--rule:#26262B;--on:#232328;--hover:#1C1C20;--me:#1E1E22;--a1:#8AA0FF;--a2:#8AA0FF;--codebg:#18181B}}
+:root[data-theme="dark"]{--bg:#0E0E10;--card:#151518;--tool:#121214;--ink:#F2F2F4;--soft:#A1A1A6;--faint:#7C7C82;--rule:#26262B;--on:#232328;--hover:#1C1C20;--me:#1E1E22;--a1:#8AA0FF;--a2:#8AA0FF;--codebg:#18181B}
+
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif}
+/* the logo: flat brand tile, no gradient */
+.mark{background:#3554D1 !important;border-radius:8px}
+/* top bar: white with a hairline, like the Launchpad header */
+html body .main .top{background:var(--bg) !important;color:var(--ink) !important;border-bottom:1px solid var(--rule) !important;box-shadow:none !important;
+  -webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+html body .main .top .ib, html body .main .top .title{color:var(--soft) !important}
+html body .main .top .quota{background:var(--bg) !important;border:1px solid var(--rule) !important;color:var(--ink) !important;box-shadow:none !important;border-radius:8px !important}
+/* sidebar: quiet grey, normal buttons */
+.side{background:var(--tool) !important;border-right:1px solid var(--rule) !important}
+.newb{border-radius:8px !important;background:var(--bg) !important;box-shadow:none !important}
+.newb:hover{border-color:var(--ink) !important}
+.find{border-radius:8px !important}
+.th,.ib{border-radius:7px !important}
+/* empty screen: smaller heading, no gradient tile, plain suggestions */
+.main.empty .hello .mark, .hello .mark{display:none !important}
+.hello h1, .hello h2{font-weight:650 !important;letter-spacing:-.02em !important;color:var(--ink) !important}
+.hello p, .hello .sub{color:var(--soft) !important}
+.ideas button, .sugg button, .sugs button, .hello button:not(.send):not(.mbtn){border-radius:8px !important;background:var(--bg) !important;border:1px solid var(--rule) !important;color:var(--ink) !important;box-shadow:none !important}
+.ideas button:hover, .sugg button:hover, .sugs button:hover, .hello button:not(.send):not(.mbtn):hover{background:var(--hover) !important}
+/* the message box: neutral border, normal corners */
+.compose{border-radius:14px !important;border:1px solid var(--rule) !important;box-shadow:0 1px 2px rgba(0,0,0,.04) !important;background:var(--card) !important}
+.compose:focus-within{border-color:#B7B7BE !important}
+.send{border-radius:8px !important;background:var(--ink) !important;color:var(--bg) !important}
+.send:disabled{background:var(--on) !important;color:var(--faint) !important}
+.mbtn{border-radius:7px !important;color:var(--soft) !important}
+/* messages: your messages in a plain grey bubble */
+.msg.me .bubble, .me .bubble, .bubble.me{background:var(--me) !important;border-radius:14px !important;border:0 !important}
+.menu, .usage, dialog{border-radius:12px !important;border:1px solid var(--rule) !important;box-shadow:0 12px 40px -12px rgba(0,0,0,.25) !important}
+.btn{border-radius:8px !important}
+.btn.go{background:var(--ink) !important;color:var(--bg) !important;border:0 !important}
+.gate .mark{display:none !important}
